@@ -1,30 +1,26 @@
-# Reverend Insanity Reader
+# RI Reader
 
-A static, fast webnovel reader (SvelteKit + Tailwind/daisyUI, Pandoc for Markdown -> HTML/EPUB),
-adapted from LOTM-Reader. See `NOTICE.md`.
+Static webnovel reader (SvelteKit) using the LOTM-Reader pipeline. See `NOTICE.md`.
+Reverend Insanity is by Gu Zhen Ren; a translation does not transfer rights in the original text. Honor takedown requests.
 
-## Quick start
+## Pipeline (same as LOTM-Reader)
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `deploy-website.yml` | 1st & 15th of each month, or manual | copies `images/` to the site, runs `scripts/build_web.py`, builds SvelteKit, deploys to Cloudflare Pages (`ri-reader`) |
+| `process-images.yml` | push touching `images/**`, or manual | `scripts/optimize_images.py`: ImageMagick renames to a clean name, converts to WebP, deletes the original, commits |
+| `generate-epub.yml` | 1st of each month, or manual | `scripts/images_epub.py` + `scripts/build_epub.py`: Default (EPUB3/WebP) and Legacy (EPUB2/grayscale JPG) EPUBs, published as a GitHub Release |
+
+Chapters are plain Markdown in `chapters/ri/main/`; edit them directly. Images live in `images/` and are referenced as
+`../../../images/ri/media/name.jpg` (served as `.webp`). The EPUB cover is `images/ri/cover.*`.
+Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Pushes do not deploy by themselves: run **Build & Deploy Website** manually when you want a deploy.
+
+## One-time conversion of your EPUB to this format (run locally)
 
 ```bash
-pip install python-frontmatter imagesize pyyaml      # + install pandoc
-python scripts/import_chapters.py path/to/book.epub   # or a folder of files, or one .docx/.md/.txt
-python scripts/build_web.py                          # generates pages + meta.json
-cd website && npm install && npm run dev             # http://localhost:5173/
+pip install python-frontmatter imagesize pyyaml pillow   # + pandoc
+python scripts/import_chapters.py path/to/book.epub --book ri --tl main
 ```
-
-1. **Edit `website/src/lib/site.ts`**: synopsis, site URL, contact email. Cover image goes at `website/static/assets/cover.jpg`.
-2. **Edit `chapters/ri/main/0000.md`**: EPUB metadata (title, author).
-3. **Delete the 3 placeholder chapters** in `chapters/ri/main/` (the importer overwrites `0001-0003`).
-4. Chapter format: `chapters/ri/main/0001.md` with front matter `slug, index, title, section, category`.
-   Images: put them in `images/`, reference as `![alt](../../../images/x.jpg)`; they are served as `.webp`
-   (convert them to webp yourself).
-5. EPUB: `python scripts/build_epub.py` -> `./epub`.
-6. Deploy: `.github/workflows/deploy-website.yml` builds and pushes to Cloudflare Pages
-   (needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets), or upload `website/build/` anywhere static.
-
-## Removed from the original
-Comments (Giscus), info banner/ads, donation page, GitHub edit links, LOTM/COI artwork and text.
-
-## Rights
-Reverend Insanity is by Gu Zhen Ren. A translation does not transfer the rights in the original text.
-Set a real contact address in `site.ts` and honor takedown requests.
+This writes `chapters/ri/main/*.md` and extracts illustrations to `images/ri/media/` with the path/name convention above.
+Commit both; `process-images.yml` then converts the images to WebP. Re-running the importer replaces the numbered chapters
+and `images/ri/media/`. SVG/GIF illustrations are not supported by this pipeline (GIF/BMP are converted to PNG; SVG is warned about).
