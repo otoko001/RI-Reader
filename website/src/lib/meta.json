@@ -1,0 +1,27 @@
+{
+  "ri": {
+    "main": [
+      {
+        "category": "Volume 1",
+        "index": 1,
+        "section": "vol1",
+        "slug": 1,
+        "title": "Placeholder 1"
+      },
+      {
+        "category": "Volume 1",
+        "index": 2,
+        "section": "vol1",
+        "slug": 2,
+        "title": "Placeholder 2"
+      },
+      {
+        "category": "Volume 1",
+        "index": 3,
+        "section": "vol1",
+        "slug": 3,
+        "title": "Placeholder 3"
+      }
+    ]
+  }
+}
