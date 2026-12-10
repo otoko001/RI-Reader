@@ -16,5 +16,6 @@ Awakening in the body of his youth, armed with forbidden wisdom and a heart forg
   background: "/assets/bg.jpg", // put your image at website/static/assets/bg.jpg
   siteUrl: "https://example.pages.dev", // TODO
   contactEmail: "", // TODO: DMCA / contact address
+  downloadUrl: "https://github.com/otoko001/RI-Reader/releases/latest", // where the Download button goes (EPUB). Set to "" to hide the button.
   officialLinks: [] as { label: string; url: string }[], // add official sources if any exist
 };
