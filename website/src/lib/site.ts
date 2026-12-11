@@ -13,7 +13,7 @@ To the righteous, he is a plague; to the wicked, a nightmare. Yet when the world
 Awakening in the body of his youth, armed with forbidden wisdom and a heart forged in the crucible of time, Fang Yuan begins his journey anew. He does not return to right his wrongs or seek vengeance against fate. Instead, he navigates a world of ruthless survival and celestial schemes to reach a destination only he can see, walking a path where the only law is his own will.`, // paragraphs separated by a blank line
   tagline: "In a world where the heavens treat all things as indifferent, morality is but a comforting shadow.",
   cover: "/assets/cover.jpg", // put your image at website/static/assets/cover.jpg
-  background: "/assets/bg.jpg", // put your image at website/static/assets/bg.jpg
+  background: "/assets/bg-sketch.webp", // line-art mask, recoloured by the active theme
   siteUrl: "https://example.pages.dev", // TODO
   contactEmail: "", // TODO: DMCA / contact address
   downloadUrl: "https://github.com/otoko001/RI-Reader/releases/latest", // where the Download button goes (EPUB). Set to "" to hide the button.

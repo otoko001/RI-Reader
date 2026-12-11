@@ -1,0 +1,83 @@
+/* Theme palettes shared by the landing page, the chapter list and the reader.
+   The active theme is the data-theme attribute on <html> (see src/lib/theme.ts). */
+
+:root {
+  --ri-h1s: clamp(42px, 6vw, 66px);
+  --ri-fs: 19px;
+  --ri-lh: 1.8;
+  --ri-tt: none;
+}
+:root,
+[data-theme="parch"] {
+  --ri-bg: #e6d5ae; --ri-art-op: 0.5; --ri-art-color: #3a2816;
+  --ri-bgi: radial-gradient(ellipse at center, transparent 55%, rgba(90, 55, 20, 0.3) 100%),
+    radial-gradient(ellipse 40% 30% at 20% 20%, rgba(255, 244, 214, 0.55), transparent 70%);
+  --ri-fg: #3a2816; --ri-hc: #2e1e0f; --ri-mut: #7a6445;
+  --ri-ac: #8e1f1b; --ri-acfg: #f5e9cc; --ri-ln: rgba(58, 40, 22, 0.55); --ri-b2: rgba(255, 248, 225, 0.35);
+  --ri-hf: "IM Fell English", Georgia, serif; --ri-bf: "IM Fell English", Georgia, serif;
+  --ri-hw: 400; --ri-hls: 0.01em;
+  --ri-cb: 3px double #5a3e22; --ri-cr: 4px; --ri-csh: 2px 3px 10px rgba(58, 40, 22, 0.35);
+  --ri-br: 3px; --ri-dl: none; --ri-fs: 19px;
+}
+[data-theme="ink"] {
+  --ri-bg: #0e0d0c;
+  --ri-art-op: 0.42; --ri-art-color: #e9e2d0;
+  --ri-bgi: radial-gradient(ellipse 60% 40% at 15% 8%, rgba(233, 226, 208, 0.08), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 90% 45%, rgba(233, 226, 208, 0.07), transparent 70%);
+  --ri-fg: #e9e2d0; --ri-hc: #e9e2d0; --ri-mut: #a39b88;
+  --ri-ac: #c8322e; --ri-acfg: #f6efe0; --ri-ln: rgba(233, 226, 208, 0.3); --ri-b2: transparent;
+  --ri-hf: "Cormorant Garamond", Georgia, serif; --ri-bf: "Cormorant Garamond", Georgia, serif;
+  --ri-hw: 600; --ri-hls: 0.03em;
+  --ri-cb: 1px solid rgba(233, 226, 208, 0.3); --ri-cr: 12px; --ri-csh: none;
+  --ri-br: 8px; --ri-dl: 2px solid #c8322e;
+}
+[data-theme="grim"] {
+  --ri-bg: #06100c; --ri-art-op: 0.5; --ri-art-color: #3fd6a0;
+  --ri-bgi: radial-gradient(ellipse 45% 45% at 28% 50%, rgba(63, 214, 160, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(179, 32, 42, 0.2), transparent 70%);
+  --ri-fg: #cfe3d6; --ri-hc: #e6f5ec; --ri-mut: #7fa392;
+  --ri-ac: #b3202a; --ri-acfg: #fbe9e7; --ri-ln: rgba(63, 214, 160, 0.45); --ri-b2: rgba(63, 214, 160, 0.06);
+  --ri-hf: "Cinzel", Georgia, serif; --ri-bf: "Cormorant Garamond", Georgia, serif;
+  --ri-hw: 700; --ri-hls: 0.07em; --ri-tt: uppercase; --ri-h1s: clamp(30px, 4.2vw, 50px);
+  --ri-cb: 1px solid #3fd6a0; --ri-cr: 2px;
+  --ri-csh: 0 0 0 6px #06100c, 0 0 0 7px rgba(63, 214, 160, 0.5), 0 0 44px rgba(63, 214, 160, 0.28);
+  --ri-br: 2px; --ri-dl: 1px solid rgba(63, 214, 160, 0.5);
+}
+[data-theme="gold"] {
+  --ri-bg: #120a06; --ri-art-op: 0.5; --ri-art-color: #ff9a5c;
+  --ri-bgi: radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255, 154, 60, 0.3), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 25% 60%, rgba(255, 120, 40, 0.12), transparent 70%);
+  --ri-fg: #e5d2b8; --ri-hc: #ff9a5c; --ri-mut: #a58f75;
+  --ri-ac: #ff8a4c; --ri-acfg: #2a1204; --ri-ln: rgba(255, 190, 120, 0.28); --ri-b2: rgba(255, 255, 255, 0.05);
+  --ri-hf: "Alegreya", Georgia, serif; --ri-bf: "Alegreya", Georgia, serif;
+  --ri-hw: 700; --ri-hls: 0; --ri-h1s: clamp(46px, 6.4vw, 72px);
+  --ri-cb: 1px solid rgba(255, 190, 120, 0.3); --ri-cr: 16px; --ri-csh: 0 20px 60px rgba(255, 120, 30, 0.3);
+  --ri-br: 12px; --ri-dl: none; --ri-fs: 18px;
+}
+[data-theme="eink"] {
+  --ri-bg: #f3f3ef; --ri-art-op: 0.4; --ri-art-color: #000000; --ri-bgi: none;
+  --ri-fg: #161616; --ri-hc: #000; --ri-mut: #5e5e5e;
+  --ri-ac: #000; --ri-acfg: #fff; --ri-ln: #000; --ri-b2: #fff;
+  --ri-hf: "Literata", Georgia, serif; --ri-bf: "Literata", Georgia, serif;
+  --ri-hw: 700; --ri-hls: -0.01em;
+  --ri-cb: 2px solid #000; --ri-cr: 0; --ri-csh: none;
+  --ri-br: 0; --ri-dl: none; --ri-fs: 17px; --ri-lh: 1.95;
+}
+
+html { background-color: var(--ri-bg); }
+
+/* site-wide background: base colour -> line art drawn in the theme's colour -> theme glow.
+   The sketch is used as a mask, so it is recoloured by --ri-art-color and faded by --ri-art-op. */
+.ri-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--ri-bg); pointer-events: none; }
+.ri-bg-art {
+  position: absolute; inset: 0;
+  background: var(--ri-art-color);
+  opacity: var(--ri-art-op);
+  -webkit-mask-image: var(--ri-art-img); mask-image: var(--ri-art-img);
+  -webkit-mask-size: cover; mask-size: cover;
+  -webkit-mask-position: 60% center; mask-position: 60% center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: opacity 0.3s, background-color 0.3s;
+}
+.ri-bg-glow { position: absolute; inset: 0; background: var(--ri-bgi); }
+@media (prefers-reduced-motion: reduce) { .ri-bg-art { transition: none; } }

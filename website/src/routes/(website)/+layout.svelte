@@ -1,12 +1,9 @@
 <script lang="ts">
-  import "../../app.css";
+  import "$lib/landing.css";
   import { SITE } from "$lib/site";
 
   let { children } = $props();
 
-  $effect(() => {
-    document.documentElement.setAttribute("data-theme", "sunset");
-  });
 </script>
 
 <svelte:head>
@@ -18,16 +15,12 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={SITE.name} />
   <meta name="twitter:description" content={SITE.tagline} />
-</svelte:head>
-
-<div class="fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-base-300 via-base-200 to-base-100">
-  <img
-    src={SITE.background}
-    alt=""
-    class="w-full h-full object-cover"
-    onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=IM+Fell+English&family=Literata:wght@400;700&display=swap"
   />
-  <div class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
-</div>
+</svelte:head>
 
 {@render children()}
