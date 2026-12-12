@@ -384,14 +384,14 @@ figure {
 
 /* 2. The Image */
 img {
+  display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 92vh; 
-  display: block;
+  max-height: none;
   margin: 1.5em auto;
   page-break-inside: avoid;
 }
-
 figure img {
   margin-bottom: 0.2em;
   page-break-after: avoid;

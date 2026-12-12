@@ -1,10 +1,17 @@
-img {
+.chapter-content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 1.5em auto;
   border-radius: 0.5em;
-  max-height: 85vh;
-  width: auto;
-  margin: auto;
 }
 
+.chapter-content figure {
+  width: 100%;
+  margin: 1.5em 0;
+}
 figcaption {
   font-size: medium;
   margin-top: 0.5em;
