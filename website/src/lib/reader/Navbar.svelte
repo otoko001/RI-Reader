@@ -1,6 +1,14 @@
 <script lang="ts">
   import Icon from "@iconify/svelte";
+  import { onMount } from "svelte";
   import { readerState } from "$lib/reader.svelte.ts";
+  import { THEMES } from "$lib/theme";
+
+  // The chapter list is only built in the browser. Rendering it during
+  // prerender would copy every chapter link into every chapter's HTML
+  // (N chapters x N pages), which is what made the build huge.
+  let mounted = $state(false);
+  onMount(() => (mounted = true));
 
   let { prefs, bookSlug, bookData, navState = $bindable() } = $props();
 
@@ -9,52 +17,6 @@
     chapter: null as HTMLDialogElement | null,
     settings: null as HTMLDialogElement | null,
   });
-
-  // --- Constants: Themes ---
-  const PRIORITY_THEMES = [
-    "sunset",
-    "light",
-    "retro",
-    "night",
-    "business",
-    "cupcake",
-    "black",
-  ];
-  const ALL_THEMES = [
-    "sunset",
-    "light",
-    "dark",
-    "cupcake",
-    "bumblebee",
-    "emerald",
-    "corporate",
-    "synthwave",
-    "retro",
-    "cyberpunk",
-    "valentine",
-    "halloween",
-    "garden",
-    "forest",
-    "aqua",
-    "lofi",
-    "pastel",
-    "fantasy",
-    "wireframe",
-    "black",
-    "luxury",
-    "dracula",
-    "cmyk",
-    "autumn",
-    "business",
-    "acid",
-    "lemonade",
-    "night",
-    "coffee",
-    "winter",
-    "dim",
-    "nord",
-  ];
-  const MISC_THEMES = ALL_THEMES.filter((t) => !PRIORITY_THEMES.includes(t));
 
   // --- Constants: Fonts ---
   const BOOK_FONTS = [
@@ -186,7 +148,7 @@
     </div>
 
     <div class="overflow-y-auto p-2">
-      {#each chapterList as ch}
+      {#each mounted ? chapterList : [] as ch}
         <a
           href="/read/{bookSlug}/{navState.selectedTL}/{ch.slug}"
           class="btn btn-sm justify-start w-full font-normal border-none mb-1 rounded-btn {readerState
@@ -235,20 +197,9 @@
             class="select select-bordered select-sm w-full rounded-btn focus:select-primary"
             bind:value={prefs.config.theme}
           >
-            <optgroup label="Recommended">
-              {#each PRIORITY_THEMES as t}
-                <option value={t}
-                  >{t.charAt(0).toUpperCase() + t.slice(1)}</option
-                >
-              {/each}
-            </optgroup>
-            <optgroup label="Other Themes">
-              {#each MISC_THEMES as t}
-                <option value={t}
-                  >{t.charAt(0).toUpperCase() + t.slice(1)}</option
-                >
-              {/each}
-            </optgroup>
+            {#each THEMES as t}
+              <option value={t.id}>{t.label}</option>
+            {/each}
           </select>
         </div>
 
