@@ -6,7 +6,7 @@
 
 *"In a world where the heavens treat all things as indifferent, morality is but a comforting shadow."*
 
-[**Read Now**](https://renzu.pages.dev) · [**Download EPUB**]([Release EPUB v2026.12.12 · otoko001/RI-Reader](https://github.com/otoko001/RI-Reader/releases/) · [**Report a Bug**](../../issues)
+[**Read Now**](https://renzu.pages.dev) · [**Download EPUB**](https://github.com/otoko001/RI-Reader/releases/) · [**Report a Bug**](../../issues)
 
 </div>
 
