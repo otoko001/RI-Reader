@@ -8,19 +8,19 @@
 
   // Components
   import Navbar from "$lib/reader/Navbar.svelte";
+  import Comments from "$lib/reader/Comments.svelte";
 
   // Data
   import { readerState } from "$lib/reader.svelte.ts";
   import bookData from "$lib/meta.json";
   import { SITE } from "$lib/site";
-  import { DEFAULT_THEME, getSavedTheme, setTheme } from "$lib/theme";
 
   let { children } = $props();
 
   // --- Logic: User Preferences ---
   class UserPreferences {
     config = $state({
-      theme: DEFAULT_THEME,
+      theme: "sunset",
       font: "Alegreya",
       fontSize: 25,
       fontWeight: 450,
@@ -31,6 +31,7 @@
       navbarVisible: true,
       navbarSticky: true,
       solidBackground: true,
+      showComments: true,
     });
 
     constructor() {
@@ -38,7 +39,10 @@
         this.load();
         $effect(() => {
           localStorage.setItem("readerSettings", JSON.stringify(this.config));
-          setTheme(this.config.theme);
+          document.documentElement.setAttribute(
+            "data-theme",
+            this.config.theme,
+          );
         });
       }
     }
@@ -46,15 +50,13 @@
     load() {
       const saved = localStorage.getItem("readerSettings");
       if (saved) this.config = { ...this.config, ...JSON.parse(saved) };
-      // the theme is shared with the landing page
-      this.config.theme = getSavedTheme();
       document.documentElement.setAttribute("data-theme", this.config.theme);
     }
 
     reset() {
       if (confirm("Reset settings?")) {
         this.config = {
-          theme: DEFAULT_THEME,
+          theme: "sunset",
           font: "Alegreya",
           fontSize: 25,
           fontWeight: 450,
@@ -65,6 +67,7 @@
           navbarVisible: true,
           navbarSticky: true,
           solidBackground: true,
+          showComments: true,
         };
       }
     }
@@ -241,7 +244,7 @@
 
 <div
   bind:this={mainContainer}
-  class="min-h-screen w-full text-base-content relative transition-colors duration-200"
+  class="min-h-screen w-full bg-base-100 text-base-content relative transition-colors duration-200"
   style="
     --chapter-font: {prefs.config.font}, serif; 
     --chapter-size: {prefs.config.fontSize}px; 
@@ -295,6 +298,13 @@
         <Icon icon={currentChapter >= totalChapters ? "iconamoon:home-light" : "mage:next"} class="size-5" />
       </a>
     </div>
+
+    {#if prefs.config.showComments}
+      <Comments
+        term="{bookSlug}/{currentTL}/{currentChapter}"
+        theme={prefs.config.theme}
+      />
+    {/if}
   </main>
 </div>
 
@@ -317,6 +327,6 @@
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
-    background-color: var(--color-base-100);
+    background-color: var(--fallback-b1, oklch(var(--b1) / 1));
   }
 </style>
